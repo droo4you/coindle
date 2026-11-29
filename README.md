@@ -2,7 +2,15 @@
 
 A daily cryptocurrency guessing game powered by **Pyth Network** price feeds. Guess the mystery coin in 6 tries.
 
-Built for the **Pyth Community Hackathon 2026** (March 5 – April 1).
+[Play Coindle](https://coindle.vercel.app/) · [Portfolio](https://droober.me/)
+
+Built for the **Pyth Community Hackathon 2026** (March 5 to April 1), with continued work on data reliability, sharing and daily play.
+
+## My role
+
+I direct the product and gameplay, work with AI coding agents on implementation, and playtest the result. Coindle turns crypto market data into a daily deduction game: simple enough to try in a browser, with price sources players can inspect.
+
+For evidence of maintenance, see the [Pyth data client](src/lib/pyth.ts), which filters retired feeds and handles authenticated requests, and the [database configuration](src/lib/supabase.ts), which handles missing optional services without crashing at import time. The [commit history](https://github.com/droo4you/coindle/commits/main/) records the iterations.
 
 ## How It Works
 
@@ -23,31 +31,31 @@ Numeric categories show directional arrows (↑/↓) to help narrow down the ans
 
 ## Features
 
-- **Daily Mode** — Same coin for everyone, resets at midnight UTC
-- **Free Play Mode** — Random coins, unlimited rounds
-- **Easy/Hard Difficulty** — Easy mode shows a 90-day Pyth sparkline chart as a hint
-- **Live Prices** — Real-time Pyth Hermes prices refreshed every 30s with green dot indicator
-- **24h Price Change** — Daily % change calculated from historical Pyth data
-- **Hint System** — Reveal secret coin categories (shown as purple on share cards)
-- **Share Results** — Copy emoji grid to clipboard, supports Web Share API
-- **Statistics** — Track daily win streak, guess distribution, and win rate
-- **Pyth Feed Transparency** — Post-game card showing exact Pyth feed ID, price tier mapping, and link to verify on Hermes
-- **Dark/Light Theme** — Beige/green light mode, charcoal/blue dark mode
-- **140+ Verified Coins** — All confirmed to have active Pyth price feeds
-- **Flip Card Animations** — Staggered horizontal card flip reveals
-- **Countdown Timer** — Shows time until next daily puzzle
+- **Daily Mode**: Same coin for everyone, resets at midnight UTC
+- **Free Play Mode**: Random coins, unlimited rounds
+- **Easy/Hard Difficulty**: Easy mode shows a 90-day Pyth sparkline chart as a hint
+- **Live Prices**: Real-time Pyth Hermes prices refreshed every 30s with green dot indicator
+- **24h Price Change**: Daily % change calculated from historical Pyth data
+- **Hint System**: Reveal secret coin categories (shown as purple on share cards)
+- **Share Results**: Copy emoji grid to clipboard, supports Web Share API
+- **Statistics**: Track daily win streak, guess distribution, and win rate
+- **Pyth Feed Transparency**: Post-game card showing exact Pyth feed ID, price tier mapping, and link to verify on Hermes
+- **Dark/Light Theme**: Beige/green light mode, charcoal/blue dark mode
+- **Coin Pool**: Pyth feed identifiers are maintained in the coin data; retired feeds are excluded from live-price requests
+- **Flip Card Animations**: Staggered horizontal card flip reveals
+- **Countdown Timer**: Shows time until next daily puzzle
 
 ## Pyth Integration
 
-Coindle uses the **Pyth Hermes API** as its sole price data source — no other oracles or APIs:
+Coindle uses the **Pyth Hermes API** as its sole price data source: no other oracles or APIs:
 
-1. **Live Prices** — Polls `/v2/updates/price/latest` every 30 seconds for real-time prices displayed next to each guess with a green dot indicator
-2. **24h Change** — Fetches historical price from `/v2/updates/price/{timestamp}` (24h ago) to calculate daily percentage change
-3. **Game Logic** — Price tiers and FDV comparisons are derived from cached Pyth price snapshots, ensuring fair daily puzzles for all players
-4. **Easy Mode Sparkline** — Samples 30 data points over 90 days from `/v2/updates/price/{timestamp}` to render the price hint chart
-5. **Feed Transparency** — After each game, players can inspect the exact Pyth feed ID, cached vs live price, tier mapping, and verify directly on Hermes
+1. **Live Prices**: Polls `/v2/updates/price/latest` every 30 seconds for real-time prices displayed next to each guess with a green dot indicator
+2. **24h Change**: Fetches historical price from `/v2/updates/price/{timestamp}` (24h ago) to calculate daily percentage change
+3. **Game Logic**: Price tiers and FDV comparisons are derived from cached Pyth price snapshots, ensuring fair daily puzzles for all players
+4. **Easy Mode Sparkline**: Samples 30 data points over 90 days from `/v2/updates/price/{timestamp}` to render the price hint chart
+5. **Feed Transparency**: After each game, players can inspect the exact Pyth feed ID, cached vs live price, tier mapping, and verify directly on Hermes
 
-All 140+ coins in the pool have verified Pyth feed IDs. Every price displayed in the game traces back to Pyth.
+Coin definitions include Pyth feed IDs. The data client filters retired feeds before requesting prices. Availability depends on the upstream service and configured credentials.
 
 ## Tech Stack
 
@@ -65,7 +73,7 @@ npm install
 
 # Set up environment variables
 cp .env.example .env.local
-# Optionally add your Pyth API key for higher rate limits
+# Add PYTH_API_KEY for price data; see the configuration table below
 
 # Run development server
 npm run dev
@@ -77,8 +85,10 @@ npm run dev
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `PYTH_API_KEY` | No | Pyth Pro API key for higher rate limits |
-| `CRON_SECRET` | No | Secret to protect the daily cron endpoint |
+| `PYTH_API_KEY` | For price data | Server-side key used by the current Pyth data client |
+| `CRON_SECRET` | For protected cron | Secret to protect the daily cron endpoint |
+| `SUPABASE_URL` | For leaderboard, analytics and reports | Supabase project URL |
+| `SUPABASE_SERVICE_KEY` | For leaderboard, analytics and reports | Server-side service key; never expose it in client variables |
 
 ## Project Structure
 
@@ -88,12 +98,12 @@ src/
     page.tsx                # Main game page
     globals.css             # Theme system (light/dark), animations
     api/
-      prices/route.ts       # GET /api/prices — batch price tiers
-      history/route.ts      # GET /api/history?ticker=X — 90-day sparkline
+      prices/route.ts       # GET /api/prices: batch price tiers
+      history/route.ts      # GET /api/history?ticker=X: 90-day sparkline
       cron/daily/route.ts   # Daily price cache refresh
   components/
     Header.tsx              # Logo, mode/difficulty toggles, stats, info, theme
-    GameBoard.tsx           # Main game area — compact result or active play
+    GameBoard.tsx           # Main game area: compact result or active play
     GuessRow.tsx            # Row of 6 category cells + live price
     CategoryCell.tsx        # Flip card with green/yellow/red/purple result
     CoinAutocomplete.tsx    # Search input with dropdown
@@ -127,7 +137,7 @@ remotion/
 
 Deploy to Vercel with one click. The `vercel.json` configures a daily cron job at midnight UTC to refresh price caches.
 
-Set `PYTH_API_KEY` and `CRON_SECRET` in your Vercel environment variables.
+Configure the required server-side variables for the features you enable. See [.env.example](.env.example).
 
 ## Music Attribution
 
@@ -135,4 +145,4 @@ Background music in the promo video: "Wholesome" by Kevin MacLeod (incompetech.c
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE) for details.
+Apache License 2.0: see [LICENSE](LICENSE) for details.
