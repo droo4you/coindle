@@ -171,8 +171,13 @@ export function useGame() {
         // Submit to leaderboard (daily mode only)
         if (mode === "daily") {
           const uid = localStorage.getItem("coindle-uid");
-          const username = localStorage.getItem("coindle-username");
-          if (uid && username) {
+          if (uid) {
+            // Reuse the old Skip behavior without interrupting the first game.
+            let username = localStorage.getItem("coindle-username");
+            if (!username) {
+              username = `anon-${uid.slice(0, 8)}`;
+              localStorage.setItem("coindle-username", username);
+            }
             fetch("/api/leaderboard", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
