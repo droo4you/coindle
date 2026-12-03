@@ -39,7 +39,6 @@ export default function LeaderboardModal() {
       .catch(() => setLoading(false));
   }, [open]);
 
-  const medals = ["🥇", "🥈", "🥉"];
 
   return (
     <>
@@ -117,7 +116,7 @@ export default function LeaderboardModal() {
                       style={{ background: "var(--bg-surface-2)" }}
                     >
                       <span className="w-6 text-center text-sm font-bold" style={{ color: "var(--text-muted)" }}>
-                        {medals[i] ?? `${i + 1}`}
+                        {i + 1}
                       </span>
                       <span className="flex-1 text-sm font-semibold" style={{ color: "var(--text)" }}>
                         {e.username}
@@ -142,7 +141,7 @@ export default function LeaderboardModal() {
                     style={{ background: "var(--bg-surface-2)" }}
                   >
                     <span className="w-6 text-center text-sm font-bold" style={{ color: "var(--text-muted)" }}>
-                      {medals[i] ?? `${i + 1}`}
+                      {i + 1}
                     </span>
                     <span className="flex-1 text-sm font-semibold" style={{ color: "var(--text)" }}>
                       {e.username}

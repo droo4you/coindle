@@ -37,32 +37,26 @@ export default function RevealCard({
   };
   return (
     <div className="bento-card relative overflow-hidden text-center">
-      {/* Win/Lose arrow indicator */}
-      <div className="mb-3 flex items-center justify-center gap-2">
-        {won ? (
-          <>
-            <span className="text-3xl">📈</span>
-            <span
-              className="coin-bounce text-lg font-bold"
-              style={{ color: "var(--result-green)" }}
-            >
-              We Love Green Candles
-            </span>
-            <span className="coin-bounce text-2xl" style={{ animationDelay: "0.2s" }}>
-              🪙
-            </span>
-          </>
-        ) : (
-          <>
-            <span className="text-3xl">📉</span>
-            <span
-              className="text-lg font-bold"
-              style={{ color: "var(--result-red)" }}
-            >
-              Dev Rugged
-            </span>
-          </>
-        )}
+      <div
+        className="mb-3 flex items-center justify-center gap-2"
+        style={{ color: won ? "var(--result-green)" : "var(--result-red)" }}
+      >
+        <svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d={won ? "M3 17l6-6 4 4 7-8m-5 0h5v5" : "M3 7l6 6 4-4 7 8m-5 0h5v-5"} />
+        </svg>
+        <span className={won ? "coin-bounce text-lg font-bold" : "text-lg font-bold"}>
+          {won ? "We Love Green Candles" : "Dev Rugged"}
+        </span>
       </div>
 
       {/* Secret coin reveal */}
