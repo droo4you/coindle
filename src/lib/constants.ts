@@ -47,12 +47,13 @@ export const FDV_BUCKET_ORDER: FDVBucket[] = [
 // ── Color Wheel Adjacency ──────────────────────────────────────────
 const COLOR_ADJACENCY: Record<LogoColor, LogoColor[]> = {
   Red: ["Orange", "Pink"],
-  Orange: ["Red", "Yellow"],
+  Orange: ["Red", "Yellow", "Brown"],
   Yellow: ["Orange", "Green"],
   Green: ["Yellow", "Blue"],
   Blue: ["Green", "Purple"],
   Purple: ["Blue", "Pink"],
   Pink: ["Purple", "Red"],
+  Brown: ["Orange"],
   Black: ["White", "Multi"],
   White: ["Black", "Multi"],
   Multi: ["Black", "White"],

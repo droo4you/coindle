@@ -20,6 +20,7 @@ export type LogoColor =
   | "Blue"
   | "Purple"
   | "Pink"
+  | "Brown"
   | "Black"
   | "White"
   | "Multi";

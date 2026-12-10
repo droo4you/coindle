@@ -12,11 +12,10 @@ import type { Coin } from "./types";
  *   Stablecoin → Stablecoin
  *   LST   → Other (liquid staking)
  *
- * Color mapping to our wheel (Red/Orange/Yellow/Green/Blue/Purple/Pink/Black/White/Multi):
+ * Color mapping to our wheel (Red/Orange/Yellow/Green/Blue/Purple/Pink/Brown/Black/White/Multi):
  *   Teal   → Green (closest wheel neighbor)
  *   Indigo → Purple
  *   Coral  → Orange
- *   Brown  → Red
  *   Gold   → Yellow
  *   Silver → White
  */
@@ -303,7 +302,7 @@ export const COINS: Coin[] = [
     pythFeedId: "0x962088abcfdbdb6e30db2e340c8cf887d9efb311b1f2f17b155a63dbb6d40265",
     logoUrl: "https://coin-images.coingecko.com/coins/images/36075/large/bera.jpg",
     type: "L1 Blockchain",
-    primaryColor: "Red",
+    primaryColor: "Brown",
     launchYear: 2025,
     tickerLength: 4,
     fdvBucket: "10M-100M",
