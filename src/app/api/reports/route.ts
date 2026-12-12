@@ -35,29 +35,3 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 }
-
-export async function GET() {
-  const supabase = getSupabase();
-  if (!supabase) {
-    return NextResponse.json(
-      { reports: [], error: "Reports are temporarily unavailable" },
-      { status: 503 }
-    );
-  }
-
-  const { data, error } = await supabase
-    .from("reports")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(50);
-
-  if (error) {
-    console.error("Reports read error:", error);
-    return NextResponse.json(
-      { reports: [], error: "Reports are temporarily unavailable" },
-      { status: 503 }
-    );
-  }
-
-  return NextResponse.json({ reports: data });
-}

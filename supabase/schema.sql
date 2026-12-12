@@ -50,7 +50,7 @@ create table if not exists public.leaderboard (
 -- ---------------------------------------------------------------
 -- reports — player-submitted coin data corrections
 -- Written by  POST /api/reports
--- Read by     GET  /api/reports and the stats route
+-- Not read by any public route; review records in the private database console.
 -- ---------------------------------------------------------------
 create table if not exists public.reports (
   id          bigserial   primary key,

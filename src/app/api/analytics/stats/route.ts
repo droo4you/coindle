@@ -10,17 +10,11 @@ export async function GET() {
     );
   }
 
-  const [{ data, error }, { data: reports }] = await Promise.all([
-    supabase
-      .from("game_events")
-      .select("*")
-      .order("created_at", { ascending: false }),
-    supabase
-      .from("reports")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(20),
-  ]);
+  // Read only the fields needed to calculate the public aggregates.
+  const { data, error } = await supabase
+    .from("game_events")
+    .select("result, mode, user_id, created_at, guesses")
+    .order("created_at", { ascending: false });
 
   if (error || !data) {
     console.error("Stats read error:", error);
@@ -88,7 +82,5 @@ export async function GET() {
       users: todayUsers,
     },
     last7,
-    recent: data.slice(0, 20),
-    reports: reports ?? [],
   });
 }
